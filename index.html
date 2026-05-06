@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100세 시대를 지탱하는 5분의 기적, 매달리기 | 노후나침반</title>
+<meta name="description" content="하루 5분 매달리기로 척추·악력·치매까지 한 번에 — 5070 시니어를 위한 근감소증 예방 완전 가이드. 노후나침반">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Noto+Serif+KR:wght@400;700&display=swap');
+
+:root {
+  --coral:       #E8715A;
+  --coral-dark:  #C4543E;
+  --coral-light: #FDEAE6;
+  --coral-pale:  #FFF5F3;
+  --warm-dark:   #2C1E15;
+  --warm-mid:    #6B5744;
+  --warm-bg:     #FAF6F3;
+  --white:       #FFFFFF;
+  --green:       #3A8A6E;
+  --green-light: #E6F5EF;
+  --warn-red:    #D94444;
+  --warn-bg:     #FFF2F2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Nanum Gothic', sans-serif; background: var(--warm-bg); color: var(--warm-dark); line-height: 1.8; }
+
+/* ─── HERO ─── */
+.hero {
+  background: linear-gradient(150deg, #1E0E07 0%, #5C2E1A 55%, #D96040 100%);
+  color: var(--white);
+  padding: 68px 20px 72px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse at 70% 40%, rgba(255,180,120,.10) 0%, transparent 60%);
+}
+.hero::after {
+  content:''; position:absolute; bottom:-1px; left:0; right:0; height:52px;
+  background: var(--warm-bg);
+  clip-path: ellipse(54% 100% at 50% 100%);
+}
+.hero-badge {
+  display:inline-block; background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.30); border-radius:50px;
+  padding:5px 20px; font-size:13px; font-weight:700; letter-spacing:1.5px; margin-bottom:22px;
+}
+.hero h1 {
+  font-family:'Noto Serif KR', serif;
+  font-size: clamp(26px, 5.5vw, 46px);
+  font-weight:700; line-height:1.32; margin-bottom:16px;
+}
+.hero h1 em { font-style:normal; color:#FFD080; }
+.hero p { font-size:clamp(14px,2.4vw,17px); opacity:.88; max-width:580px; margin:0 auto 30px; }
+.hero-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; position:relative; }
+.btn {
+  display:inline-block; padding:13px 28px; border-radius:50px;
+  font-size:15px; font-weight:700; text-decoration:none; cursor:pointer;
+  transition:transform .2s, box-shadow .2s;
+}
+.btn:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.22); }
+.btn-gold  { background:#FFD080; color:var(--warm-dark); }
+.btn-ghost { background:transparent; color:var(--white); border:2px solid rgba(255,255,255,.5); }
+
+/* ─── LAYOUT ─── */
+.section { max-width:860px; margin:0 auto; padding:52px 20px; }
+.section-white { background:var(--white); }
+.section-white .section { padding:52px 20px; }
+
+.sec-title {
+  font-family:'Noto Serif KR', serif;
+  font-size:clamp(18px, 3vw, 25px); font-weight:700;
+  color:var(--coral-dark); margin-bottom:24px;
+  padding-bottom:10px; border-bottom:3px solid var(--coral);
+  display:flex; align-items:center; gap:10px;
+}
+
+/* ─── CARD GRID ─── */
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-bottom:28px; }
+.card {
+  background:var(--white); border-radius:16px; padding:26px 20px;
+  box-shadow:0 3px 14px rgba(0,0,0,.07); border-top:4px solid var(--coral);
+  transition:transform .2s, box-shadow .2s;
+}
+.card:hover { transform:translateY(-4px); box-shadow:0 8px 26px rgba(0,0,0,.12); }
+.card-icon { font-size:28px; margin-bottom:10px; }
+.card-title { font-size:16px; font-weight:800; color:var(--coral-dark); margin-bottom:6px; }
+.card .big  { font-size:36px; font-weight:800; color:var(--coral); line-height:1.1; margin:6px 0; }
+.card p     { font-size:13.5px; color:var(--warm-mid); line-height:1.72; }
+
+/* ─── STEP LIST ─── */
+.steps { list-style:none; }
+.step {
+  display:flex; gap:16px; background:var(--white);
+  border-radius:14px; padding:20px; margin-bottom:14px;
+  box-shadow:0 2px 10px rgba(0,0,0,.06); align-items:flex-start;
+}
+.step-num {
+  flex-shrink:0; width:40px; height:40px; background:var(--coral);
+  color:var(--white); border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800;
+}
+.step-body strong { display:block; font-size:16px; color:var(--warm-dark); margin-bottom:4px; font-weight:800; }
+.step-body p { font-size:14px; color:var(--warm-mid); }
+
+/* ─── COMPARE ─── */
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+.cbox { background:var(--white); border-radius:14px; padding:24px 18px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+.cbox.danger { border-top:4px solid var(--warn-red); }
+.cbox.safe   { border-top:4px solid var(--green); }
+.cbox h3  { font-size:15px; font-weight:800; margin-bottom:8px; }
+.cbox .ci { font-size:30px; margin:8px 0; }
+.cbox p   { font-size:13.5px; color:var(--warm-mid); line-height:1.68; }
+
+/* ─── WEEK CARDS ─── */
+.week-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(178px,1fr)); gap:16px; margin-bottom:24px; }
+.week-card {
+  background:var(--white); border-radius:14px; padding:22px 16px;
+  text-align:center; box-shadow:0 2px 10px rgba(0,0,0,.06);
+  border-bottom:4px solid var(--coral);
+}
+.week-num   { font-size:12px; font-weight:800; color:var(--coral); letter-spacing:1px; margin-bottom:6px; }
+.week-title { font-size:16px; font-weight:800; color:var(--warm-dark); margin-bottom:4px; }
+.week-time  { font-size:28px; font-weight:800; color:var(--coral); margin:8px 0; }
+.week-card p { font-size:13px; color:var(--warm-mid); }
+
+/* ─── WARN BOX ─── */
+.warn-box {
+  background:var(--warn-bg); border:2px solid #E05050;
+  border-radius:12px; padding:18px 20px; margin:20px 0;
+  display:flex; gap:12px; align-items:flex-start;
+}
+.warn-icon { font-size:22px; flex-shrink:0; }
+.warn-body strong { display:block; font-size:15px; color:var(--warn-red); margin-bottom:5px; }
+.warn-body p { font-size:14px; color:#666; line-height:1.68; }
+
+/* ─── INFO BOX ─── */
+.info-box {
+  background:var(--green-light); border-left:5px solid var(--green);
+  border-radius:10px; padding:18px 20px; margin:18px 0;
+  font-size:14px; color:#2a5f4e; line-height:1.78;
+}
+.info-box strong { font-size:15px; display:block; margin-bottom:6px; color:var(--green); }
+
+/* ─── HIGHLIGHT ─── */
+.highlight {
+  background:linear-gradient(135deg, var(--coral-dark), var(--coral));
+  color:var(--white); border-radius:16px; padding:32px 24px; margin:28px 0; text-align:center;
+}
+.highlight h3 { font-family:'Noto Serif KR', serif; font-size:20px; font-weight:700; margin-bottom:10px; }
+.highlight p  { font-size:14px; opacity:.9; line-height:1.82; }
+
+/* ─── CHECKLIST ─── */
+.checklist { list-style:none; }
+.checklist li {
+  padding:12px 16px; background:var(--white); border-radius:10px;
+  margin-bottom:8px; font-size:14px; display:flex; gap:10px;
+  box-shadow:0 1px 6px rgba(0,0,0,.05); align-items:flex-start;
+}
+.checklist li::before { content:'💪'; flex-shrink:0; }
+
+/* ─── QA ─── */
+.qa-item { background:var(--white); border-radius:12px; margin-bottom:12px; overflow:hidden; box-shadow:0 1px 8px rgba(0,0,0,.06); }
+.qa-q { background:#F5F0EC; padding:14px 18px; font-size:15px; font-weight:800; color:var(--coral-dark); }
+.qa-a { padding:14px 18px; font-size:14px; color:var(--warm-mid); border-left:4px solid var(--coral); line-height:1.75; }
+
+/* ─── TAG ROW ─── */
+.tag-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.tag { background:var(--coral-light); color:var(--coral-dark); border-radius:20px; padding:5px 14px; font-size:13px; font-weight:700; }
+
+/* ─── DIVIDER ─── */
+.divider { height:3px; background:linear-gradient(90deg, var(--coral-dark), var(--coral), transparent); border:none; margin:0; }
+
+/* ─── FOOTER ─── */
+footer { background:var(--warm-dark); color:rgba(255,255,255,.8); text-align:center; padding:44px 20px; font-size:14px; line-height:2; }
+footer .logo { font-family:'Noto Serif KR', serif; font-size:22px; font-weight:700; color:#FFD080; margin-bottom:10px; }
+footer a { color:#FFD080; text-decoration:none; font-weight:700; }
+
+/* ─── ANIM ─── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.hero h1   { animation:fadeUp .65s ease both; }
+.hero p    { animation:fadeUp .65s .12s ease both; }
+.hero-btns { animation:fadeUp .65s .22s ease both; }
+
+@media (max-width:540px) {
+  .compare { grid-template-columns:1fr; }
+  .hero { padding:52px 16px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ────── HERO ────── -->
+<header class="hero">
+  <div class="hero-badge">🧭 노후나침반 | 노후건강</div>
+  <h1>100세 시대를 지탱하는<br><em>5분의 기적, '매달리기'</em></h1>
+  <p>5070 세대 맞춤형 전신 건강 솔루션<br>평생 중력과 싸워온 몸, 항중력근의 재발견</p>
+  <div class="hero-btns">
+    <a class="btn btn-gold"  href="https://youtube.com/channel/UCAGQIQKaCIjlEOoFVuim4kw?si=pODLoxXqpqHf9F3b" target="_blank">▶ 유튜브 영상 보기</a>
+    <a class="btn btn-ghost" href="https://blog.naver.com/nohu_nachimban" target="_blank">📝 블로그 보기</a>
+  </div>
+</header>
+<hr class="divider">
+
+<!-- ────── 왜 지금인가 ────── -->
+<div class="section">
+  <h2 class="sec-title">💡 50대 이후 운동 — 목표부터 바꿔야 합니다</h2>
+  <div class="info-box">
+    <strong>노후 삶의 질을 결정하는 최우선 과제는 '근감소증 예방'입니다</strong>
+    50대는 골밀도와 유연성을 지키는 <b>방어 단계</b>, 60대 이상은 안전과 자립을 위한 <b>유지 단계</b>입니다.
+    무리한 근육 강화보다 지금 있는 근육을 잃지 않는 것이 핵심입니다.
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-icon">🦴</div>
+      <div class="card-title">척추 천연 견인 치료</div>
+      <p>정형외과 척추 감압 치료와 동일한 원리. 외부 기구 없이 체중만으로 좁아진 척추 간격을 회복하고 짓눌린 물렁뼈의 수분·영양 흡수를 유도합니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">✊</div>
+      <div class="card-title">악력 — 생존 지표</div>
+      <div class="big">10~15%</div>
+      <p>4주 꾸준히 실천 시 악력 향상 기대. 악력이 낮은 노인은 심장 마비·뇌졸중 등 심혈관 질환 사망 위험이 급증합니다.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">뇌 혈류 증가 + 치매 예방</div>
+      <p>상체 긴장 완화로 목 주변 혈관 압박이 해소되어 뇌 혈류량이 대폭 증가. 단 10분으로 전전두엽이 활성화되고 인지력이 향상됩니다.</p>
+    </div>
+  </div>
+</div>
+<hr class="divider">
+
+<!-- ────── 중력의 문제 ────── -->
+<div class="section-white">
+  <div class="section">
+    <h2 class="sec-title">⚠️ 평생 우리 몸을 짓눌러온 숙적 — 중력</h2>
+    <ul class="steps">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>척추 사이 물렁뼈(추간판)의 지속적 압착 및 수분 감소</strong>
+          <p>중력은 매일 척추 사이 추간판을 짓누릅니다. 수분이 빠지며 쿠션 역할을 잃고 척추 사이 간격이 좁아집니다.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>등이 굽고 어깨가 안으로 말리는 항중력근 약화 가속</strong>
+          <p>스마트폰과 노화로 앞쪽 가슴 근육이 타이트해지고 등 근육은 약해집니다. 거북목과 둥근 어깨(상부 교차 증후군)가 만들어집니다.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>좁아진 척추 간격 + 신경 압박 → 만성 요통의 근본 원인</strong>
+          <p>이 악순환이 계속되면 만성 요통으로 이어지고, 노후 활동 능력이 급격히 저하됩니다.</p>
+        </div>
+      </li>
+    </ul>
+    <div class="highlight">
+      <h3>매달리기는 이 모든 것을 역전시킵니다</h3>
+      <p>중력을 역이용하여 척추 간격을 회복하고 굽은 자세를 바로잡으며 뇌 혈류량까지 늘립니다.<br>
+      집 안에서 하루 5분 — 문틀 철봉 하나면 충분합니다.</p>
+    </div>
+  </div>
+</div>
+<hr class="divider">
+
+<!-- ────── 안전 수칙 ────── -->
+<div class="section">
+  <h2 class="sec-title">🛡️ 관절을 보호하는 핵심 안전 수칙</h2>
+  <div class="compare">
+    <div class="cbox danger">
+      <h3>⛔ 수동적 매달리기 (위험)</h3>
+      <div class="ci">😣</div>
+      <p>어깨가 귀에 닿을 정도로 축 처진 자세.<br>관절과 인대에 온전히 체중이 실려 <strong>부상 위험 높음.</strong></p>
+    </div>
+    <div class="cbox safe">
+      <h3>✅ 능동적 매달리기 (안전)</h3>
+      <div class="ci">💪</div>
+      <p>어깨뼈(날개뼈)를 아래로 꾹 눌러 내리며 귀와 어깨 간격을 최대한 유지.<br><strong>어깨 관절 인대·힘줄을 완벽히 보호합니다.</strong></p>
+    </div>
+  </div>
+  <div class="warn-box">
+    <div class="warn-icon">🚨</div>
+    <div class="warn-body">
+      <strong>이런 분들은 반드시 주의하세요</strong>
+      <p>① 오십견·회전근개 파열 등 어깨 질환 병력자<br>
+         ② 급성 디스크 증상이나 심한 염증이 진행 중인 경우<br>
+         ③ 매달리는 도중 찌르는 듯한 날카로운 통증 발생 시 즉시 중단</p>
+    </div>
+  </div>
+</div>
+<hr class="divider">
+
+<!-- ────── 4주 프로그램 ────── -->
+<div class="section-white">
+  <div class="section">
+    <h2 class="sec-title">📅 4주 단계별 실천 프로그램</h2>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-num">1주차 · 탐색기</div>
+        <div class="week-title">발 떼지 않기</div>
+        <div class="week-time">10초</div>
+        <p>발을 땅에 대고 무릎을 굽혀 체중의 30~50%만 손에 실어보는 단계</p>
+      </div>
+      <div class="week-card">
+        <div class="week-num">2주차 · 적응기</div>
+        <div class="week-title">까치발로 버티기</div>
+        <div class="week-time">15초</div>
+        <p>뒤꿈치를 들고 발가락만 댄 채로 버티기. 어깨뼈 하강 유지 연습</p>
+      </div>
+      <div class="week-card">
+        <div class="week-num">3주차 · 실전기</div>
+        <div class="week-title">완전한 매달리기</div>
+        <div class="week-time">10~15초</div>
+        <p>발을 완전히 떼고 버티기. 어깨뼈 하강 + 전신 긴장 이완이 핵심</p>
+      </div>
+      <div class="week-card">
+        <div class="week-num">4주차 · 강화기</div>
+        <div class="week-title">호흡의 결합</div>
+        <div class="week-time">20~30초</div>
+        <p>매달린 채 가로막(횡격막) 호흡 3회 병행. 자율신경 안정 효과 추가</p>
+      </div>
+    </div>
+    <div class="info-box">
+      <strong>🎯 핵심 수칙 — 항상 지키세요</strong>
+      어깨뼈를 아래로 하강한 상태를 유지하고 전신의 긴장을 이완합니다.
+      4주 실천 후 악력 10~15% 이상 향상을 기대할 수 있습니다.
+    </div>
+  </div>
+</div>
+<hr class="divider">
+
+<!-- ────── 추가 효과 ────── -->
+<div class="section">
+  <h2 class="sec-title">✨ 매달리기가 주는 3가지 추가 효과</h2>
+  <ul class="steps">
+    <li class="step">
+      <div class="step-num" style="background:var(--green);">🧠</div>
+      <div class="step-body">
+        <strong>뇌 혈류량 증가 — 치매 예방에 직접 기여</strong>
+        <p>목 주변 혈관 압박 해소 → 뇌 혈류량 대폭 증가 → 전전두엽 활성화 → 판단력·기억력 향상 및 기분 개선. 노년기 치매 예방에 직접적으로 기여합니다.</p>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num" style="background:var(--green);">🫁</div>
+      <div class="step-body">
+        <strong>횡격막(가로막) 호흡 — 자율신경 안정화</strong>
+        <p>상체가 늘어나며 횡격막 공간 확보 → 부교감 신경 활성화 → 스트레스 완화·혈압 안정·소화 기능 개선. 뇌와 심장을 이어주는 자율신경이 안정됩니다.</p>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num" style="background:var(--green);">🦴</div>
+      <div class="step-body">
+        <strong>굽은 어깨·거북목 수직 교정</strong>
+        <p>중력을 역이용해 머리와 목뼈를 자연스러운 수직 상태로 정렬. 앞쪽 가슴 근육 이완 + 등 근육 강화로 만성 통증과 어깨 피로가 줄어듭니다.</p>
+      </div>
+    </li>
+  </ul>
+</div>
+<hr class="divider">
+
+<!-- ────── 문틀 철봉 설치 ────── -->
+<div class="section-white">
+  <div class="section">
+    <h2 class="sec-title">🔧 집안의 안전 기지 — 문틀 철봉 설치법</h2>
+    <ul class="checklist">
+      <li><strong>튼튼한 고정</strong> — 수평 확인이 가능한 압착식 또는 나사 고정식으로 설치하고, 체중을 천천히 실어 흔들림이 없는지 반드시 확인합니다.</li>
+      <li><strong>안전한 높이</strong> — 팔을 뻗었을 때 발이 지면에서 10cm 정도 떨어지는 높이가 적당합니다.</li>
+      <li><strong>바닥 정리</strong> — 주변에 걸려 넘어질 수 있는 물건은 미리 치워 낙상 사고를 예방합니다.</li>
+      <li><strong>올라가고 내려오기</strong> — 발판을 밟고 올라갔다가 발판을 치우는 방식으로 차분하게 시작합니다.</li>
+    </ul>
+  </div>
+</div>
+<hr class="divider">
+
+<!-- ────── 함께 하면 좋은 운동 ────── -->
+<div class="section">
+  <h2 class="sec-title">🏃 매달리기와 함께하면 더 좋은 운동 3가지</h2>
+  <div class="grid3">
+    <div class="card" style="border-top-color:var(--green);">
+      <div class="card-icon">🚶</div>
+      <div class="card-title">빠르게 걷기 (유산소)</div>
+      <p>심폐 지구력 향상 및 골다공증 예방. 하루 30분 빠른 속도로 꾸준히 걷는 것이 가장 효과적입니다.</p>
+    </div>
+    <div class="card" style="border-top-color:var(--green);">
+      <div class="card-icon">🧘</div>
+      <div class="card-title">한 발로 서기 (균형)</div>
+      <p>균형 감각 향상 및 낙상 사고 방지. 하루 1분씩 양쪽 번갈아 실천합니다.</p>
+    </div>
+    <div class="card" style="border-top-color:var(--green);">
+      <div class="card-icon">🤸</div>
+      <div class="card-title">수건 어깨 돌리기 (유연성)</div>
+      <p>어깨 관절 가동 범위 확보 및 부상 예방. 매달리기 전 준비운동으로도 훌륭합니다.</p>
+    </div>
+  </div>
+  <div class="info-box">
+    <strong>🥚 근육 성장을 돕는 영양 관리 3가지 수칙</strong>
+    운동 후 계란·생선·두부로 양질의 단백질 섭취 →
+    갈증 느끼기 전 미리 물 마시기 →
+    주 1~2일 완전한 휴식으로 관절·근육 완전 회복 보장
+  </div>
+</div>
+<hr class="divider">
+
+<!-- ────── Q&A ────── -->
+<div class="section-white">
+  <div class="section">
+    <h2 class="sec-title">❓ 자주 묻는 질문 (Q&A)</h2>
+    <div class="qa-item">
+      <div class="qa-q">Q. 아침과 저녁 중 언제 하나요?</div>
+      <div class="qa-a">생활 패턴에 맞게 하시되, 고혈압이 있으시다면 혈압이 오르는 아침은 주의하세요. 저녁에 하시는 것을 권장합니다.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q. 무릎이 안 좋은데 괜찮나요?</div>
+      <div class="qa-a">네, 매달리기는 무릎에 체중 부담이 전혀 없는 아주 안전한 관절 운동입니다. 무릎이 좋지 않으신 분들에게 오히려 적극 권장합니다.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q">Q. 근육통이 심해요.</div>
+      <div class="qa-a">몸이 튼튼해지는 과정입니다. 가벼운 스트레칭으로 풀고 며칠 푹 쉬어주세요. 찌르는 듯한 날카로운 통증이라면 즉시 중단하고 전문의와 상담하세요.</div>
+    </div>
+    <div class="highlight" style="margin-top:28px;">
+      <h3>중력에 지지 않는 '당당한 노후'를 위하여</h3>
+      <p>신체 자본의 축적 — 하루 5분의 습관이 만드는 건강 자본<br>
+      생존 근육의 완성 — 굽은 등을 펴고, 손의 힘을 깨우고, 뇌를 맑게<br>
+      스스로 서는 삶 — 독립적인 삶을 지키는 가장 단순한 방법<br><br>
+      <strong>지금 바로 문틀 철봉 앞에 서보세요! 💪</strong></p>
+    </div>
+    <div class="tag-row">
+      <span class="tag">#매달리기</span>
+      <span class="tag">#근감소증예방</span>
+      <span class="tag">#척추건강</span>
+      <span class="tag">#악력향상</span>
+      <span class="tag">#노후건강</span>
+      <span class="tag">#치매예방</span>
+      <span class="tag">#5070건강</span>
+      <span class="tag">#항중력근</span>
+      <span class="tag">#노후나침반</span>
+    </div>
+  </div>
+</div>
+
+<!-- ────── FOOTER ────── -->
+<footer>
+  <div class="logo">🧭 노후나침반</div>
+  <p>은퇴 후 삶의 방향을 잡아드리는 5070 시니어 전문 채널<br>연금·세금·금융·자산관리·노후건강</p>
+  <p style="margin-top:12px;">
+    <a href="https://youtube.com/channel/UCAGQIQKaCIjlEOoFVuim4kw?si=pODLoxXqpqHf9F3b" target="_blank">▶ 유튜브 채널</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="https://blog.naver.com/nohu_nachimban" target="_blank">📝 네이버 블로그</a>
+  </p>
+  <p style="margin-top:16px; font-size:12px; opacity:.45;">본 콘텐츠는 일반적인 건강 정보 제공을 목적으로 하며, 개인 건강 상태에 따라 전문가 상담을 권장합니다.</p>
+</footer>
+
+</body>
+</html>
